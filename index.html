@@ -4,24 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ShiftOS — ニューともちん シフト管理システム</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
 :root{
   /* LIGHT MODE: 背景は白系、コントラスト確保のためテキストはダーク寄り */
-  --bg:#f6f8fa;--bg2:#ffffff;--bg3:#f0f3f6;--bg4:#e1e7ed;
-  --border:#d0d7de;--border2:#afb8c1;
-  --text:#1f2328;--text2:#59636e;--text3:#818b97;
+  --bg:#f6f5f1;--bg2:#ffffff;--bg3:#f0efea;--bg4:#e5e3dc;
+  --border:#e3e1da;--border2:#cdcac1;
+  --text:#1f232a;--text2:#5c626b;--text3:#8d9198;
   /* アクセントカラー：濃すぎず読みやすい色味 */
-  --blue:#0969da;--blue-l:#54aeff;--blue-ll:#ddf4ff;
-  --green:#1a7f37;--green-l:#4ac26b;--green-ll:#dafbe1;
-  --amber:#9a6700;--amber-l:#d4a72c;--amber-ll:#fff8c5;
-  --red:#cf222e;--red-l:#ff8182;--red-ll:#ffebe9;
-  --purple:#8250df;--purple-l:#c297ff;--purple-ll:#fbefff;
-  --teal:#1a7f37;--pink:#bf3989;--pink-l:#ff80b0;--pink-ll:#ffeff7;
-  --cyan:#0969da;--cyan-l:#54aeff;--cyan-ll:#ddf4ff;
-  --font:'Noto Sans JP',sans-serif;--mono:'DM Mono',monospace;
+  --blue:#2c4f80;--blue-l:#7d97c0;--blue-ll:#edf1f7;
+  --green:#2f7a52;--green-l:#6aa585;--green-ll:#ecf5ef;
+  --amber:#94681a;--amber-l:#c9a15a;--amber-ll:#faf4e6;
+  --red:#b43b30;--red-l:#e3a39d;--red-ll:#fbeeec;
+  --purple:#62528f;--purple-l:#a99cc8;--purple-ll:#f3f0f8;
+  --teal:#2f7a52;--pink:#a24d73;--pink-l:#cf93ad;--pink-ll:#f8eef3;
+  --cyan:#2c4f80;--cyan-l:#7d97c0;--cyan-ll:#edf1f7;
+  --font:'Noto Sans JP',sans-serif;--mono:'Inter','Noto Sans JP',sans-serif;
   --r:8px;--r2:12px;
   --shadow:0 1px 3px rgba(0,0,0,0.06);
 }
@@ -88,7 +88,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:15
 .btn{padding:6px 14px;border-radius:var(--r);border:1px solid var(--border2);background:var(--bg3);color:var(--text);font-size:14px;cursor:pointer;transition:all .15s;}
 .btn:hover{background:var(--bg4);}
 .btn-primary{background:var(--blue);border-color:var(--blue);color:white;}
-.btn-primary:hover{background:#5a9ef8;}
+.btn-primary:hover{background:#22416c;}
 .btn-success{background:var(--green-ll);border-color:var(--green);color:var(--green);}
 .btn-danger{background:var(--red-ll);border-color:var(--red);color:var(--red);}
 .divider{height:1px;background:var(--border);margin:14px 0;}
@@ -97,7 +97,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:15
 ::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px;}
 .pulse{display:inline-block;width:8px;height:8px;background:var(--blue);border-radius:50%;animation:pulse 1.5s ease-in-out infinite;}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
-.ai-banner{background:linear-gradient(135deg,#ddf4ff 0%,#fbefff 100%);border:1px solid var(--blue-l);border-radius:var(--r2);padding:14px 16px;margin-bottom:14px;}
+.ai-banner{background:linear-gradient(135deg,#edf1f7 0%,#f3f0f8 100%);border:1px solid var(--blue-l);border-radius:var(--r2);padding:14px 16px;margin-bottom:14px;}
 .ai-banner-title{font-size:15px;font-weight:500;color:var(--blue);margin-bottom:4px;display:flex;align-items:center;gap:8px;}
 .ai-banner-body{font-size:13px;color:var(--text2);line-height:1.7;}
 /* ===== DAILY SHIFT ===== */
@@ -124,31 +124,31 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:15
 .gantt-table td.name-col .staff-t{font-size:11px;color:var(--text3);}
 .gantt-table td.hour-cell{width:42px;min-width:42px;background:var(--bg);cursor:pointer;transition:background .1s;position:relative;}
 .gantt-table td.hour-cell:hover{background:var(--bg3);}
-.gantt-table td.hour-cell.on-green{background:#dafbe1;}
-.gantt-table td.hour-cell.on-blue{background:#ddf4ff;}
-.gantt-table td.hour-cell.on-purple{background:#fbefff;}
-.gantt-table td.hour-cell.on-amber{background:#fff8c5;}
-.gantt-table td.hour-cell.on-pink{background:#ffeff7;}
-.gantt-table td.hour-cell.on-cyan{background:#ddf4ff;}
+.gantt-table td.hour-cell.on-green{background:#ecf5ef;}
+.gantt-table td.hour-cell.on-blue{background:#edf1f7;}
+.gantt-table td.hour-cell.on-purple{background:#f3f0f8;}
+.gantt-table td.hour-cell.on-amber{background:#faf4e6;}
+.gantt-table td.hour-cell.on-pink{background:#f8eef3;}
+.gantt-table td.hour-cell.on-cyan{background:#edf1f7;}
 .gantt-table td.hour-cell.rest{background:var(--bg3);opacity:.6;}
 .gantt-bar{position:absolute;top:4px;left:0;right:0;bottom:4px;border-radius:3px;pointer-events:none;}
-.gantt-bar.green{background:rgba(74,194,107,.85);}
-.gantt-bar.blue{background:rgba(84,174,255,.85);}
-.gantt-bar.purple{background:rgba(194,151,255,.85);}
-.gantt-bar.amber{background:rgba(212,167,44,.85);}
-.gantt-bar.pink{background:rgba(255,128,176,.85);}
-.gantt-bar.cyan{background:rgba(84,174,255,.85);}
+.gantt-bar.green{background:rgba(106,165,133,.85);}
+.gantt-bar.blue{background:rgba(125,151,192,.85);}
+.gantt-bar.purple{background:rgba(169,156,200,.85);}
+.gantt-bar.amber{background:rgba(201,161,90,.85);}
+.gantt-bar.pink{background:rgba(207,147,173,.85);}
+.gantt-bar.cyan{background:rgba(125,151,192,.85);}
 .gantt-bar.rest{background:rgba(175,184,193,.45);}
 
 /* ドラッグ可能なリッチバー */
 .gantt-bar-wrap{position:absolute;top:4px;bottom:4px;z-index:5;pointer-events:none;}
 .gantt-bar-rich{position:relative;width:100%;height:100%;border-radius:4px;display:flex;align-items:stretch;pointer-events:auto;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,0.1);}
-.gantt-bar-rich.green{background:rgba(74,194,107,.9);}
-.gantt-bar-rich.blue{background:rgba(84,174,255,.9);}
-.gantt-bar-rich.purple{background:rgba(194,151,255,.9);}
-.gantt-bar-rich.amber{background:rgba(212,167,44,.9);}
-.gantt-bar-rich.pink{background:rgba(255,128,176,.9);}
-.gantt-bar-rich.cyan{background:rgba(84,174,255,.9);}
+.gantt-bar-rich.green{background:rgba(106,165,133,.9);}
+.gantt-bar-rich.blue{background:rgba(125,151,192,.9);}
+.gantt-bar-rich.purple{background:rgba(169,156,200,.9);}
+.gantt-bar-rich.amber{background:rgba(201,161,90,.9);}
+.gantt-bar-rich.pink{background:rgba(207,147,173,.9);}
+.gantt-bar-rich.cyan{background:rgba(125,151,192,.9);}
 .gantt-handle{width:6px;background:rgba(0,0,0,0.15);cursor:ew-resize;flex-shrink:0;transition:background .15s;}
 .gantt-handle:hover{background:rgba(0,0,0,0.35);}
 .gantt-handle-l{border-radius:4px 0 0 4px;}
@@ -197,13 +197,13 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:15
 .guide-step-warn{margin-top:8px;padding:8px 12px;background:var(--amber-ll);border-left:3px solid var(--amber);border-radius:0 var(--r) var(--r) 0;font-size:12px;color:var(--text);}
 
 /* マニュアル内の画面モック */
-.guide-mock{border:8px solid #1f2328;border-radius:18px;overflow:hidden;background:white;box-shadow:0 6px 16px rgba(0,0,0,0.1);}
-.guide-mock-bar{background:linear-gradient(135deg,#0969da,#54aeff);color:white;padding:28px 12px 10px;font-size:13px;font-weight:600;text-align:center;}
+.guide-mock{border:8px solid #1f232a;border-radius:18px;overflow:hidden;background:white;box-shadow:0 6px 16px rgba(0,0,0,0.1);}
+.guide-mock-bar{background:linear-gradient(135deg,#2c4f80,#7d97c0);color:white;padding:28px 12px 10px;font-size:13px;font-weight:600;text-align:center;}
 .guide-mock-body{padding:10px 12px;font-size:12px;min-height:160px;}
 .guide-mock-btn{display:block;width:100%;padding:8px;background:var(--blue);color:white;border-radius:6px;text-align:center;font-weight:600;margin-top:8px;font-size:12px;border:none;}
 .guide-mock-btn.success{background:var(--green);}
 .guide-mock-btn.outline{background:transparent;color:var(--text);border:1px solid var(--border);}
-.guide-mock-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #eef2f5;font-size:12px;}
+.guide-mock-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #efeee9;font-size:12px;}
 .guide-mock-tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;}
 .guide-mock-tag.green{background:var(--green-ll);color:var(--green);border:1px solid var(--green-l);}
 .guide-mock-tag.blue{background:var(--blue-ll);color:var(--blue);border:1px solid var(--blue-l);}
@@ -221,10 +221,10 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:15
 .guide-gantt-mock-name{font-weight:500;color:var(--text2);}
 .guide-gantt-mock-track{position:relative;height:18px;background:var(--bg3);border-radius:3px;}
 .guide-gantt-mock-bar{position:absolute;top:2px;bottom:2px;border-radius:3px;display:flex;align-items:center;justify-content:center;color:white;font-size:10px;font-weight:600;}
-.guide-gantt-mock-bar.green{background:rgba(74,194,107,0.9);}
-.guide-gantt-mock-bar.blue{background:rgba(84,174,255,0.9);}
-.guide-gantt-mock-bar.pink{background:rgba(255,128,176,0.9);}
-.guide-gantt-mock-bar.amber{background:rgba(212,167,44,0.9);}
+.guide-gantt-mock-bar.green{background:rgba(106,165,133,0.9);}
+.guide-gantt-mock-bar.blue{background:rgba(125,151,192,0.9);}
+.guide-gantt-mock-bar.pink{background:rgba(207,147,173,0.9);}
+.guide-gantt-mock-bar.amber{background:rgba(201,161,90,0.9);}
 .guide-gantt-mock-bar.dashed{border:2px dashed rgba(0,0,0,0.5);opacity:0.6;}
 .guide-arrow{display:inline-block;color:var(--blue);font-weight:700;margin:0 6px;}
 
@@ -250,7 +250,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:15
 }
 /* 編集されたスタッフ行の氏名セルに編集マーク */
 tr[data-staff-idx].is-editing-row .name-col{
-  background:linear-gradient(90deg,rgba(130,80,223,0.08),transparent) !important;
+  background:linear-gradient(90deg,rgba(98,82,143,0.08),transparent) !important;
   border-left:3px solid var(--purple);
 }
 tr[data-staff-idx].is-editing-row .name-col .staff-n::after{
@@ -258,7 +258,7 @@ tr[data-staff-idx].is-editing-row .name-col .staff-n::after{
 }
 /* 確定済 vs 編集中の合計セル */
 .hours-cell.is-edited,.wage-cell.is-edited{
-  background:rgba(130,80,223,0.08) !important;
+  background:rgba(98,82,143,0.08) !important;
   color:var(--purple) !important;
   font-weight:700;
 }
@@ -318,16 +318,16 @@ tr[data-staff-idx].is-editing-row .name-col .staff-n::after{
 .tl-table th.name{text-align:left;padding-left:10px;min-width:140px;position:sticky;left:0;z-index:5;background:var(--bg3);}
 .tl-table td{padding:5px 6px;border:1px solid var(--border);text-align:left;vertical-align:top;font-size:11px;white-space:pre-line;word-break:break-word;width:95px;min-width:95px;max-width:95px;line-height:1.45;}
 .tl-table td.name{text-align:left;font-weight:500;color:var(--text);background:var(--bg2);min-width:140px;max-width:140px;white-space:pre-line;font-size:12px;line-height:1.35;position:sticky;left:0;z-index:2;}
-.tl-service{background:#ddf4ff;color:#0969da;}
-.tl-prep{background:#dafbe1;color:#1a7f37;}
-.tl-both{background:#fff8c5;color:#9a6700;}
-.tl-rest{background:#f0f3f6;color:#59636e;font-size:10px;}
+.tl-service{background:#edf1f7;color:#2c4f80;}
+.tl-prep{background:#ecf5ef;color:#2f7a52;}
+.tl-both{background:#faf4e6;color:#94681a;}
+.tl-rest{background:#f0efea;color:#5c626b;font-size:10px;}
 .tl-empty{background:var(--bg);}
-.tl-alert{background:#ffebe9;color:#cf222e;font-weight:700;}
+.tl-alert{background:#fbeeec;color:#b43b30;font-weight:700;}
 .tl-meta{background:var(--bg3);color:var(--text2);font-weight:500;text-align:center;}
 /* スマホモック */
-.phone-mock{width:260px;background:var(--bg2);border:8px solid #1f2328;border-radius:24px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.15);}
-.phone-header{background:linear-gradient(135deg,#0969da,#54aeff);color:white;padding:36px 16px 12px;font-size:14px;font-weight:600;text-align:center;}
+.phone-mock{width:260px;background:var(--bg2);border:8px solid #1f232a;border-radius:24px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.15);}
+.phone-header{background:linear-gradient(135deg,#2c4f80,#7d97c0);color:white;padding:36px 16px 12px;font-size:14px;font-weight:600;text-align:center;}
 .phone-body{padding:12px 14px;max-height:480px;overflow-y:auto;}
 .phone-shift-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid var(--border);font-size:13px;}
 .phone-shift-row:last-child{border-bottom:none;}
@@ -342,7 +342,7 @@ tr[data-staff-idx].is-editing-row .name-col .staff-n::after{
 /* 編集可能セル */
 .editable-cell{position:relative;}
 .editable-cell input:focus{background:white !important;outline:2px solid var(--blue);outline-offset:-2px;}
-.editable-cell input:hover{background:rgba(9,105,218,0.08);}
+.editable-cell input:hover{background:rgba(44,79,128,0.08);}
 
 /* 予算 日別テーブル */
 .bd-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
@@ -355,7 +355,7 @@ tr[data-staff-idx].is-editing-row .name-col .staff-n::after{
 .bd-table .bd-sales input{width:100%;padding:4px 5px;text-align:right;font-family:var(--mono);font-weight:700;color:var(--blue);font-size:12px;background:transparent;border:none;outline:none;line-height:1;-moz-appearance:textfield;}
 .bd-table .bd-sales input::-webkit-outer-spin-button,.bd-table .bd-sales input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
 .bd-table .bd-sales input:focus{background:white;outline:2px solid var(--blue);outline-offset:-2px;}
-.bd-table .bd-sales input:hover{background:rgba(9,105,218,0.08);}
+.bd-table .bd-sales input:hover{background:rgba(44,79,128,0.08);}
 .bd-table .bd-clients{width:38px;text-align:right;font-weight:600;}
 .bd-table .bd-hours{width:40px;text-align:right;color:var(--text2);}
 .bd-table .bd-prev{width:74px;text-align:right;color:var(--text2);background:var(--amber-ll);}
@@ -398,6 +398,141 @@ tr[data-staff-idx].is-editing-row .name-col .staff-n::after{
 .pt-bar{height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;margin:4px 0;}
 .pt-fill{height:100%;border-radius:4px;background:var(--amber);}
 .chart-box{position:relative;height:160px;margin-bottom:12px;}
+
+/* ===================================================================
+   DESIGN REFRESH 2026-11
+   色は藍（--blue）1色を主に使い、状態色は小さく使う。
+   面は白と生成り、境界は細く、影はごく薄く。
+   =================================================================== */
+:root{
+  --r:8px;--r2:12px;
+  --shadow:0 1px 2px rgba(31,35,42,.04),0 1px 3px rgba(31,35,42,.04);
+  --shadow-lg:0 12px 32px rgba(31,35,42,.12),0 2px 6px rgba(31,35,42,.06);
+  --ink:#1f232a;
+}
+body{font-size:14px;letter-spacing:.01em;-webkit-font-smoothing:antialiased;font-feature-settings:'palt' 1;}
+.kpi-val,.ds-sum-val,.gantt-bar-body,.gantt-count-row td,.gantt-req-row td,.bd-table,.bdow-table,.tl-check-time{font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;}
+
+/* --- SIDEBAR --- */
+.sidebar{width:212px;background:#fbfaf7;padding:18px 12px;}
+.logo-row{padding:0 8px;margin-bottom:22px;}
+.logo{background:var(--ink);border-radius:9px;font-size:14px;letter-spacing:.02em;}
+.logo-text{font-size:15px;font-weight:700;letter-spacing:.02em;}
+.logo-sub{font-size:11px;color:var(--text3);}
+.sidebar-section{font-size:11px;color:var(--text3);text-transform:none;letter-spacing:.06em;padding:14px 10px 6px;font-weight:500;}
+.nav-item{height:34px;border-radius:7px;transition:background .12s,color .12s;color:var(--text2);font-size:13px;gap:11px;}
+.nav-item i{font-size:13px;color:var(--text3);}
+.nav-item:hover{background:#f0efea;color:var(--text);}
+.nav-item.active{background:var(--bg2);color:var(--text);font-weight:600;box-shadow:0 0 0 1px var(--border),var(--shadow);}
+.nav-item.active i{color:var(--blue);}
+.nav-item .nav-badge{background:var(--red);font-size:10px;padding:1px 7px;}
+
+/* --- TOPBAR --- */
+.topbar{height:56px;padding:0 24px;}
+.topbar-title{font-size:15px;font-weight:600;}
+.topbar-store{background:var(--bg2);border-color:var(--border2);border-radius:7px;padding:5px 12px;font-size:13px;color:var(--text);font-weight:500;}
+.badge-alert{background:var(--red-ll);color:var(--red);border:1px solid transparent;padding:3px 10px;font-weight:600;}
+.badge-ok{background:var(--green-ll);color:var(--green);border-color:transparent;padding:3px 10px;font-weight:600;}
+
+/* --- LAYOUT --- */
+.panel{padding:24px 28px;}
+.panel-left,.panel-right{padding:24px;}
+.section-title{font-size:12px;font-weight:600;color:var(--text3);text-transform:none;letter-spacing:.06em;}
+
+/* --- CARD / KPI --- */
+.card{border-color:var(--border);border-radius:var(--r2);padding:18px 20px;box-shadow:var(--shadow);margin-bottom:16px;}
+.card-title{font-size:14px;font-weight:600;}
+.kpi-grid{gap:12px;margin-bottom:20px;}
+.kpi{border-radius:var(--r2);padding:14px 16px;box-shadow:var(--shadow);}
+.kpi-val{font-size:22px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px;color:var(--text);}
+.kpi.blue .kpi-val,.kpi.green .kpi-val,.kpi.amber .kpi-val,.kpi.purple .kpi-val,.kpi.cyan .kpi-val{color:var(--text);}
+.kpi.red .kpi-val{color:var(--red);}
+.kpi-lbl{font-size:12px;color:var(--text3);}
+
+/* --- AI / 情報バナー：色面をやめ、白地＋左の細線に --- */
+.ai-banner,.ai-banner[style]{background:var(--bg2) !important;border:1px solid var(--border) !important;border-left:3px solid var(--blue) !important;border-radius:var(--r2);padding:16px 20px;box-shadow:var(--shadow);}
+.ai-banner-title{color:var(--text);font-weight:600;font-size:14px;}
+.ai-banner-title i,.ai-banner-title .pulse{color:var(--blue);}
+.ai-banner-body{color:var(--text2);}
+[style*="linear-gradient(135deg"]{background:var(--bg3) !important;border-color:var(--border) !important;}
+.pulse{width:7px;height:7px;}
+
+/* --- BUTTONS --- */
+.btn{height:34px;padding:0 14px;border-radius:7px;border:1px solid var(--border2);background:var(--bg2);color:var(--text);font-size:13px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 1px 1px rgba(31,35,42,.04);}
+.btn:hover{background:#f6f5f1;border-color:#bdbab0;}
+.btn-primary{background:var(--blue);border-color:var(--blue);color:#fff;}
+.btn-primary:hover{background:#22416c;border-color:#22416c;}
+.btn-success{background:var(--bg2);border-color:var(--green-l);color:var(--green);}
+.btn-success:hover{background:var(--green-ll);}
+.btn-danger{background:var(--bg2);border-color:var(--red-l);color:var(--red);}
+.btn-danger:hover{background:var(--red-ll);}
+
+/* --- TAGS：枠線をやめて淡い面だけに --- */
+.tag,.phone-tag,.guide-mock-tag{border:none !important;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;letter-spacing:.02em;}
+
+/* --- SEGMENTED / TABS --- */
+.ds-view-btns,.tab-bar,.freq-tabs{background:#efeee9;border-radius:8px;padding:3px;}
+.ds-view-btn.active,.tab-item.active,.freq-tab.active{box-shadow:0 1px 2px rgba(31,35,42,.08);font-weight:600;}
+.cat-btn{border-color:var(--border);}
+.cat-btn.active{background:var(--ink);border-color:var(--ink);color:#fff;}
+.guide-tab.active{color:var(--text);box-shadow:inset 0 -2px 0 var(--blue);}
+
+/* --- FORMS --- */
+.ds-sort-sel,.manual-search,.panel input[type="text"],.panel input[type="number"],.panel input[type="date"],.panel input[type="time"],.panel select,.modal input,.modal select,.modal textarea,.panel textarea{background:var(--bg2);border:1px solid var(--border2);border-radius:7px;}
+.ds-date-nav button{background:var(--bg2);border-radius:7px;}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(44,79,128,.25);outline-offset:0;border-color:var(--blue);}
+
+/* --- GANTT --- */
+.gantt-table th,.gantt-table th.name-col{background:#fafaf7;color:var(--text3);font-weight:500;border-color:#ecebe5;}
+.gantt-table td{border-color:#ecebe5;}
+.gantt-table td.hour-cell{background:var(--bg2);}
+.gantt-table td.hour-cell:hover{background:#f6f5f1;}
+.gantt-bar-rich{border-radius:6px;box-shadow:none;}
+.gantt-bar-rich.green,.gantt-bar.green,.guide-gantt-mock-bar.green{background:#4f8a6a;}
+.gantt-bar-rich.blue,.gantt-bar.blue,.guide-gantt-mock-bar.blue{background:#4f6f9f;}
+.gantt-bar-rich.cyan,.gantt-bar.cyan{background:#4b8399;}
+.gantt-bar-rich.purple,.gantt-bar.purple{background:#7466a0;}
+.gantt-bar-rich.amber,.gantt-bar.amber,.guide-gantt-mock-bar.amber{background:#b58a3e;}
+.gantt-bar-rich.pink,.gantt-bar.pink,.guide-gantt-mock-bar.pink{background:#b0698a;}
+.gantt-handle{background:rgba(0,0,0,.08);}
+.gantt-bar-body{text-shadow:none;font-weight:500;letter-spacing:.02em;}
+.gantt-count-row td{background:#fafaf7;color:var(--text);}
+.ds-summary{border-radius:var(--r2);padding:16px;box-shadow:var(--shadow);gap:10px;}
+.ds-sum-lbl{color:var(--text3);}
+.ds-sum-val{font-size:16px;font-weight:600;}
+
+/* --- LIST ITEMS --- */
+.staff-item,.msd-day-row{border-color:var(--border);border-radius:var(--r);}
+.staff-item.selected,.msd-day-row.active{background:var(--blue-ll);border-color:var(--blue-l);}
+.avatar{border:none !important;font-weight:600;}
+.help-card{border-radius:var(--r2);padding:16px 18px;box-shadow:var(--shadow);}
+.help-card.urgent{background:var(--bg2);border-color:var(--border);border-left:3px solid var(--red);}
+.help-card.matched{border-left:3px solid var(--green);}
+.manual-card{box-shadow:var(--shadow);}
+.manual-card:hover{border-color:var(--border2);background:var(--bg2);box-shadow:0 4px 12px rgba(31,35,42,.08);}
+
+/* --- TIMELINE --- */
+.tl-table th,.tl-table th.name{background:#fafaf7;color:var(--text3);border-color:#ecebe5;}
+.tl-table td{border-color:#ecebe5;}
+
+/* --- MODAL --- */
+.modal-overlay{background:rgba(31,35,42,.45);backdrop-filter:blur(2px);}
+.modal{border-color:var(--border);border-radius:14px;box-shadow:var(--shadow-lg);}
+.modal-title{font-weight:600;}
+.modal-section-title{text-transform:none;color:var(--text3);font-weight:600;}
+
+/* --- PHONE / MANUAL MOCKS --- */
+.phone-mock{border-width:6px;border-color:var(--ink);border-radius:28px;box-shadow:var(--shadow-lg);}
+.phone-header,.guide-mock-bar{background:var(--bg2);color:var(--text);border-bottom:1px solid var(--border);font-weight:600;}
+.guide-mock{border-width:6px;border-color:var(--ink);}
+.guide-step{box-shadow:var(--shadow);}
+.guide-step-num{background:var(--ink);font-family:var(--mono);font-weight:600;}
+.guide-step-tip,.guide-step-warn{border-radius:0 var(--r) var(--r) 0;}
+
+/* --- SCROLLBAR --- */
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#d9d7cf;border-radius:8px;border:2px solid transparent;background-clip:content-box;}
 </style>
 <meta name="shiftos-snapshot" content="2026/5/26 10:18:34"></head>
 <body>
@@ -481,7 +616,7 @@ tr[data-staff-idx].is-editing-row .name-col .staff-n::after{
 
       <!-- ===== Googleカレンダー連携セクション ===== -->
       <div style="margin-top:20px;">
-        <div class="ai-banner" style="background:linear-gradient(135deg,#fff8c5 0%,#ddf4ff 100%);">
+        <div class="ai-banner" style="background:linear-gradient(135deg,#faf4e6 0%,#edf1f7 100%);">
           <div class="ai-banner-title"><i class="fa-brands fa-google"></i> Googleカレンダー連携 — 専用「研修・勉強会」カレンダー</div>
           <div class="ai-banner-body">
             研修・勉強会専用のGoogleカレンダーを1つ指定。<b>イベントに招待された社員は全員「参加」扱い</b>でシフトから除外します(出欠ステータスは見ません)。<br>
@@ -1136,27 +1271,27 @@ tr[data-staff-idx].is-editing-row .name-col .staff-n::after{
       <!-- shift type legend -->
       <div class="shift-types" id="shift-types">
     <div class="shift-type-item">
-      <div class="shift-type-dot" style="background:#4ac26b;"></div>
+      <div class="shift-type-dot" style="background:#6aa585;"></div>
       社員 8-18
     </div>
   
     <div class="shift-type-item">
-      <div class="shift-type-dot" style="background:#54aeff;"></div>
+      <div class="shift-type-dot" style="background:#7d97c0;"></div>
       社員 13-22
     </div>
   
     <div class="shift-type-item">
-      <div class="shift-type-dot" style="background:#54aeff;"></div>
+      <div class="shift-type-dot" style="background:#7d97c0;"></div>
       8-15
     </div>
   
     <div class="shift-type-item">
-      <div class="shift-type-dot" style="background:#ff80b0;"></div>
+      <div class="shift-type-dot" style="background:#cf93ad;"></div>
       11-16
     </div>
   
     <div class="shift-type-item">
-      <div class="shift-type-dot" style="background:#d4a72c;"></div>
+      <div class="shift-type-dot" style="background:#c9a15a;"></div>
       10-15
     </div>
   <div class="shift-type-item" style="color:var(--text3);"><div class="shift-type-dot" style="background:var(--bg4);"></div>休憩</div></div>
@@ -1252,37 +1387,37 @@ tr[data-staff-idx].is-editing-row .name-col .staff-n::after{
         </div>
         <div id="shift-day-list"><div class="msd-day-row active" onclick="selectMonthDay(0)">
       <div style="flex:1;"><div style="font-size:14px;font-weight:500;">6/1（月）</div><div style="font-size:12px;color:var(--text2);">客数 483 / スタッフ 6名</div></div>
-      <span style="font-family:var(--mono);font-size:13px;color:#9a6700;">8.2</span>
+      <span style="font-family:var(--mono);font-size:13px;color:#94681a;">8.2</span>
       
       <span class="tag tag-green" style="font-size:11px;">OK</span>
     </div><div class="msd-day-row " onclick="selectMonthDay(1)">
       <div style="flex:1;"><div style="font-size:14px;font-weight:500;">6/2（火）</div><div style="font-size:12px;color:var(--text2);">客数 483 / スタッフ 6名</div></div>
-      <span style="font-family:var(--mono);font-size:13px;color:#9a6700;">8.2</span>
+      <span style="font-family:var(--mono);font-size:13px;color:#94681a;">8.2</span>
       
       <span class="tag tag-green" style="font-size:11px;">OK</span>
     </div><div class="msd-day-row " onclick="selectMonthDay(2)">
       <div style="flex:1;"><div style="font-size:14px;font-weight:500;">6/3（水）</div><div style="font-size:12px;color:var(--text2);">客数 483 / スタッフ 6名</div></div>
-      <span style="font-family:var(--mono);font-size:13px;color:#9a6700;">8.2</span>
+      <span style="font-family:var(--mono);font-size:13px;color:#94681a;">8.2</span>
       
       <span class="tag tag-green" style="font-size:11px;">OK</span>
     </div><div class="msd-day-row " onclick="selectMonthDay(3)">
       <div style="flex:1;"><div style="font-size:14px;font-weight:500;">6/4（木）</div><div style="font-size:12px;color:var(--text2);">客数 483 / スタッフ 6名</div></div>
-      <span style="font-family:var(--mono);font-size:13px;color:#9a6700;">8.2</span>
+      <span style="font-family:var(--mono);font-size:13px;color:#94681a;">8.2</span>
       
       <span class="tag tag-green" style="font-size:11px;">OK</span>
     </div><div class="msd-day-row " onclick="selectMonthDay(4)">
       <div style="flex:1;"><div style="font-size:14px;font-weight:500;">6/5（金）</div><div style="font-size:12px;color:var(--text2);">客数 541 / スタッフ 6名</div></div>
-      <span style="font-family:var(--mono);font-size:13px;color:#9a6700;">8.5</span>
+      <span style="font-family:var(--mono);font-size:13px;color:#94681a;">8.5</span>
       
       <span class="tag tag-green" style="font-size:11px;">OK</span>
     </div><div class="msd-day-row " onclick="selectMonthDay(5)">
       <div style="flex:1;"><div style="font-size:14px;font-weight:500;">6/6（土）</div><div style="font-size:12px;color:var(--text2);">客数 541 / スタッフ 6名</div></div>
-      <span style="font-family:var(--mono);font-size:13px;color:#9a6700;">8.5</span>
+      <span style="font-family:var(--mono);font-size:13px;color:#94681a;">8.5</span>
       
       <span class="tag tag-green" style="font-size:11px;">OK</span>
     </div><div class="msd-day-row " onclick="selectMonthDay(6)">
       <div style="flex:1;"><div style="font-size:14px;font-weight:500;">6/7（日）</div><div style="font-size:12px;color:var(--text2);">客数 483 / スタッフ 6名</div></div>
-      <span style="font-family:var(--mono);font-size:13px;color:#9a6700;">7.8</span>
+      <span style="font-family:var(--mono);font-size:13px;color:#94681a;">7.8</span>
       
       <span class="tag tag-red" style="font-size:11px;">要確認</span>
     </div></div>
@@ -1414,7 +1549,7 @@ tr[data-staff-idx].is-editing-row .name-col .staff-n::after{
       <span class="tag tag-blue" style="font-size:11px;">P</span>
     </div></div>
       </div>
-      <div class="panel-right" id="staff-detail"><div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;"><div class="avatar av-purple" style="width:56px;height:56px;font-size:20px;flex-shrink:0;">ア</div><div style="flex:1;min-width:0;"><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:5px;"><span style="font-size:17px;font-weight:500;">アウン ニェイン チャン</span><span style="font-family:var(--mono);font-size:16px;color:var(--green);font-weight:700;">162.5h</span><span style="font-size:12px;color:var(--text3);">今月</span></div><div style="font-size:13px;color:var(--text2);">社員　勤続 3年0ヶ月　19日出勤</div></div><span class="tag tag-purple" style="flex-shrink:0;">社員</span></div><div style="font-size:12px;font-weight:500;color:var(--text2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;">スキル</div><div style="background:var(--bg3);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;"><div style="font-size:11px;color:var(--text3);margin-bottom:8px;">| 赤線 = 募集要件レベル</div><div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="font-size:13px;color:var(--text2);width:54px;flex-shrink:0;">接客</span><div style="flex:1;height:7px;background:var(--bg4);border-radius:4px;position:relative;"><div style="width:100%;height:100%;border-radius:4px;background:#0969da;opacity:1;"></div><div style="position:absolute;top:-3px;left:60%;width:2px;height:13px;background:var(--red);border-radius:1px;"></div></div><span style="font-family:var(--mono);font-size:12px;color:#0969da;width:30px;text-align:right;">Lv.5</span></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="font-size:13px;color:var(--text2);width:54px;flex-shrink:0;">レジ</span><div style="flex:1;height:7px;background:var(--bg4);border-radius:4px;position:relative;"><div style="width:80%;height:100%;border-radius:4px;background:#8250df;opacity:1;"></div><div style="position:absolute;top:-3px;left:40%;width:2px;height:13px;background:var(--red);border-radius:1px;"></div></div><span style="font-family:var(--mono);font-size:12px;color:#8250df;width:30px;text-align:right;">Lv.4</span></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="font-size:13px;color:var(--text2);width:54px;flex-shrink:0;">調理</span><div style="flex:1;height:7px;background:var(--bg4);border-radius:4px;position:relative;"><div style="width:60%;height:100%;border-radius:4px;background:#1a7f37;opacity:1;"></div><div style="position:absolute;top:-3px;left:40%;width:2px;height:13px;background:var(--red);border-radius:1px;"></div></div><span style="font-family:var(--mono);font-size:12px;color:#1a7f37;width:30px;text-align:right;">Lv.3</span></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="font-size:13px;color:var(--text2);width:54px;flex-shrink:0;">開閉店</span><div style="flex:1;height:7px;background:var(--bg4);border-radius:4px;position:relative;"><div style="width:80%;height:100%;border-radius:4px;background:#9a6700;opacity:1;"></div><div style="position:absolute;top:-3px;left:20%;width:2px;height:13px;background:var(--red);border-radius:1px;"></div></div><span style="font-family:var(--mono);font-size:12px;color:#9a6700;width:30px;text-align:right;">Lv.4</span></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="font-size:13px;color:var(--text2);width:54px;flex-shrink:0;">責任者</span><div style="flex:1;height:7px;background:var(--bg4);border-radius:4px;position:relative;"><div style="width:60%;height:100%;border-radius:4px;background:#cf222e;opacity:1;"></div><div style="position:absolute;top:-3px;left:20%;width:2px;height:13px;background:var(--red);border-radius:1px;"></div></div><span style="font-family:var(--mono);font-size:12px;color:#cf222e;width:30px;text-align:right;">Lv.3</span></div></div><div style="font-size:12px;font-weight:500;color:var(--text2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;">ポイント</div><div style="background:var(--bg3);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;"><div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;"><div style="font-size:30px;font-weight:700;font-family:var(--mono);color:var(--amber);">620</div><div style="flex:1;"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:3px;"><span>累計</span><span style="color:var(--amber);">次まで 180pt</span></div><div style="height:6px;background:var(--bg4);border-radius:3px;overflow:hidden;"><div style="width:78%;height:100%;background:var(--amber);border-radius:3px;"></div></div></div></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;"><div style="background:var(--bg2);border-radius:6px;padding:7px;text-align:center;"><div style="font-size:15px;font-weight:700;font-family:var(--mono);color:#1a7f37;">+60</div><div style="font-size:11px;color:var(--text3);margin-top:1px;">ヘルプ</div></div><div style="background:var(--bg2);border-radius:6px;padding:7px;text-align:center;"><div style="font-size:15px;font-weight:700;font-family:var(--mono);color:#0969da;">+95</div><div style="font-size:11px;color:var(--text3);margin-top:1px;">シフト</div></div><div style="background:var(--bg2);border-radius:6px;padding:7px;text-align:center;"><div style="font-size:15px;font-weight:700;font-family:var(--mono);color:#8250df;">+30</div><div style="font-size:11px;color:var(--text3);margin-top:1px;">スキル</div></div><div style="background:var(--bg2);border-radius:6px;padding:7px;text-align:center;"><div style="font-size:15px;font-weight:700;font-family:var(--mono);color:#9a6700;">+25</div><div style="font-size:11px;color:var(--text3);margin-top:1px;">充足率</div></div></div></div><div style="font-size:12px;font-weight:500;color:var(--text2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;">基本情報</div><div class="card" style="margin-bottom:14px;"><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;"><span style="color:var(--text2);">区分</span><span style="font-family:var(--mono);font-weight:500;">社員</span></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;"><span style="color:var(--text2);">今月出勤日数</span><span style="font-family:var(--mono);font-weight:500;">19日</span></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;"><span style="color:var(--text2);">合計勤務時間</span><span style="font-family:var(--mono);font-weight:500;">162.5h</span></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;"><span style="color:var(--text2);">週残り時間</span><span style="font-family:var(--mono);font-weight:500;">0.0h</span></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;"><span style="color:var(--text2);">ヘルプ実績</span><span style="font-family:var(--mono);font-weight:500;">3回</span></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;"><span style="color:var(--text2);">勤続</span><span style="font-family:var(--mono);font-weight:500;">3年0ヶ月</span></div></div><div style="font-size:12px;font-weight:500;color:var(--text2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;">勤怠・時間</div><div class="ring-row"><svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="none" stroke="#e1e7ed" stroke-width="6"></circle><circle cx="30" cy="30" r="24" fill="none" stroke="#1a7f37" stroke-width="6" stroke-dasharray="150.79644737231007 0" stroke-dashoffset="37.69911184307752" stroke-linecap="round"></circle><text x="30" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#1a7f37">40h</text></svg><div><div style="font-size:20px;font-weight:700;font-family:var(--mono);color:#3fb950;">あと 0.0h</div><div style="font-size:12px;color:var(--text2);margin-top:2px;">今週残り（上限 40h）</div></div></div></div>
+      <div class="panel-right" id="staff-detail"><div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;"><div class="avatar av-purple" style="width:56px;height:56px;font-size:20px;flex-shrink:0;">ア</div><div style="flex:1;min-width:0;"><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:5px;"><span style="font-size:17px;font-weight:500;">アウン ニェイン チャン</span><span style="font-family:var(--mono);font-size:16px;color:var(--green);font-weight:700;">162.5h</span><span style="font-size:12px;color:var(--text3);">今月</span></div><div style="font-size:13px;color:var(--text2);">社員　勤続 3年0ヶ月　19日出勤</div></div><span class="tag tag-purple" style="flex-shrink:0;">社員</span></div><div style="font-size:12px;font-weight:500;color:var(--text2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;">スキル</div><div style="background:var(--bg3);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;"><div style="font-size:11px;color:var(--text3);margin-bottom:8px;">| 赤線 = 募集要件レベル</div><div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="font-size:13px;color:var(--text2);width:54px;flex-shrink:0;">接客</span><div style="flex:1;height:7px;background:var(--bg4);border-radius:4px;position:relative;"><div style="width:100%;height:100%;border-radius:4px;background:#2c4f80;opacity:1;"></div><div style="position:absolute;top:-3px;left:60%;width:2px;height:13px;background:var(--red);border-radius:1px;"></div></div><span style="font-family:var(--mono);font-size:12px;color:#2c4f80;width:30px;text-align:right;">Lv.5</span></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="font-size:13px;color:var(--text2);width:54px;flex-shrink:0;">レジ</span><div style="flex:1;height:7px;background:var(--bg4);border-radius:4px;position:relative;"><div style="width:80%;height:100%;border-radius:4px;background:#62528f;opacity:1;"></div><div style="position:absolute;top:-3px;left:40%;width:2px;height:13px;background:var(--red);border-radius:1px;"></div></div><span style="font-family:var(--mono);font-size:12px;color:#62528f;width:30px;text-align:right;">Lv.4</span></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="font-size:13px;color:var(--text2);width:54px;flex-shrink:0;">調理</span><div style="flex:1;height:7px;background:var(--bg4);border-radius:4px;position:relative;"><div style="width:60%;height:100%;border-radius:4px;background:#2f7a52;opacity:1;"></div><div style="position:absolute;top:-3px;left:40%;width:2px;height:13px;background:var(--red);border-radius:1px;"></div></div><span style="font-family:var(--mono);font-size:12px;color:#2f7a52;width:30px;text-align:right;">Lv.3</span></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="font-size:13px;color:var(--text2);width:54px;flex-shrink:0;">開閉店</span><div style="flex:1;height:7px;background:var(--bg4);border-radius:4px;position:relative;"><div style="width:80%;height:100%;border-radius:4px;background:#94681a;opacity:1;"></div><div style="position:absolute;top:-3px;left:20%;width:2px;height:13px;background:var(--red);border-radius:1px;"></div></div><span style="font-family:var(--mono);font-size:12px;color:#94681a;width:30px;text-align:right;">Lv.4</span></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="font-size:13px;color:var(--text2);width:54px;flex-shrink:0;">責任者</span><div style="flex:1;height:7px;background:var(--bg4);border-radius:4px;position:relative;"><div style="width:60%;height:100%;border-radius:4px;background:#b43b30;opacity:1;"></div><div style="position:absolute;top:-3px;left:20%;width:2px;height:13px;background:var(--red);border-radius:1px;"></div></div><span style="font-family:var(--mono);font-size:12px;color:#b43b30;width:30px;text-align:right;">Lv.3</span></div></div><div style="font-size:12px;font-weight:500;color:var(--text2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;">ポイント</div><div style="background:var(--bg3);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;"><div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;"><div style="font-size:30px;font-weight:700;font-family:var(--mono);color:var(--amber);">620</div><div style="flex:1;"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:3px;"><span>累計</span><span style="color:var(--amber);">次まで 180pt</span></div><div style="height:6px;background:var(--bg4);border-radius:3px;overflow:hidden;"><div style="width:78%;height:100%;background:var(--amber);border-radius:3px;"></div></div></div></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;"><div style="background:var(--bg2);border-radius:6px;padding:7px;text-align:center;"><div style="font-size:15px;font-weight:700;font-family:var(--mono);color:#2f7a52;">+60</div><div style="font-size:11px;color:var(--text3);margin-top:1px;">ヘルプ</div></div><div style="background:var(--bg2);border-radius:6px;padding:7px;text-align:center;"><div style="font-size:15px;font-weight:700;font-family:var(--mono);color:#2c4f80;">+95</div><div style="font-size:11px;color:var(--text3);margin-top:1px;">シフト</div></div><div style="background:var(--bg2);border-radius:6px;padding:7px;text-align:center;"><div style="font-size:15px;font-weight:700;font-family:var(--mono);color:#62528f;">+30</div><div style="font-size:11px;color:var(--text3);margin-top:1px;">スキル</div></div><div style="background:var(--bg2);border-radius:6px;padding:7px;text-align:center;"><div style="font-size:15px;font-weight:700;font-family:var(--mono);color:#94681a;">+25</div><div style="font-size:11px;color:var(--text3);margin-top:1px;">充足率</div></div></div></div><div style="font-size:12px;font-weight:500;color:var(--text2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;">基本情報</div><div class="card" style="margin-bottom:14px;"><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;"><span style="color:var(--text2);">区分</span><span style="font-family:var(--mono);font-weight:500;">社員</span></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;"><span style="color:var(--text2);">今月出勤日数</span><span style="font-family:var(--mono);font-weight:500;">19日</span></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;"><span style="color:var(--text2);">合計勤務時間</span><span style="font-family:var(--mono);font-weight:500;">162.5h</span></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;"><span style="color:var(--text2);">週残り時間</span><span style="font-family:var(--mono);font-weight:500;">0.0h</span></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;"><span style="color:var(--text2);">ヘルプ実績</span><span style="font-family:var(--mono);font-weight:500;">3回</span></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;"><span style="color:var(--text2);">勤続</span><span style="font-family:var(--mono);font-weight:500;">3年0ヶ月</span></div></div><div style="font-size:12px;font-weight:500;color:var(--text2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;">勤怠・時間</div><div class="ring-row"><svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="none" stroke="#e5e3dc" stroke-width="6"></circle><circle cx="30" cy="30" r="24" fill="none" stroke="#2f7a52" stroke-width="6" stroke-dasharray="150.79644737231007 0" stroke-dashoffset="37.69911184307752" stroke-linecap="round"></circle><text x="30" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#2f7a52">40h</text></svg><div><div style="font-size:20px;font-weight:700;font-family:var(--mono);color:#6aa585;">あと 0.0h</div><div style="font-size:12px;color:var(--text2);margin-top:2px;">今週残り（上限 40h）</div></div></div></div>
     </div>
 
     <!-- ===== HELP ===== -->
@@ -1639,11 +1774,11 @@ tr[data-staff-idx].is-editing-row .name-col .staff-n::after{
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
           <div class="card-title">業務タイムライン（全業務記載版）</div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--text2);">
-            <span><span style="display:inline-block;width:12px;height:12px;background:#ddf4ff;border:1px solid #54aeff;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>接客・サービス</span>
-            <span><span style="display:inline-block;width:12px;height:12px;background:#dafbe1;border:1px solid #4ac26b;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>仕込み・準備</span>
-            <span><span style="display:inline-block;width:12px;height:12px;background:#fff8c5;border:1px solid #d4a72c;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>調理・両立</span>
-            <span><span style="display:inline-block;width:12px;height:12px;background:#ffebe9;border:1px solid #ff8182;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>ピーク帯</span>
-            <span><span style="display:inline-block;width:12px;height:12px;background:#f0f3f6;border:1px solid #d0d7de;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>共通・休憩</span>
+            <span><span style="display:inline-block;width:12px;height:12px;background:#edf1f7;border:1px solid #7d97c0;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>接客・サービス</span>
+            <span><span style="display:inline-block;width:12px;height:12px;background:#ecf5ef;border:1px solid #6aa585;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>仕込み・準備</span>
+            <span><span style="display:inline-block;width:12px;height:12px;background:#faf4e6;border:1px solid #c9a15a;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>調理・両立</span>
+            <span><span style="display:inline-block;width:12px;height:12px;background:#fbeeec;border:1px solid #e3a39d;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>ピーク帯</span>
+            <span><span style="display:inline-block;width:12px;height:12px;background:#f0efea;border:1px solid #e3e1da;border-radius:3px;vertical-align:middle;margin-right:4px;"></span>共通・休憩</span>
           </div>
         </div>
         <div class="tl-wrap" id="tl-table-wrap">
@@ -2757,7 +2892,7 @@ tr[data-staff-idx].is-editing-row .name-col .staff-n::after{
 
     <!-- ===== 業務実施率ダッシュボード ===== -->
     <div class="panel" id="panel-checkrate">
-      <div class="ai-banner" style="margin-bottom:14px;background:linear-gradient(135deg,#dafbe1 0%,#ddf4ff 100%);">
+      <div class="ai-banner" style="margin-bottom:14px;background:linear-gradient(135deg,#ecf5ef 0%,#edf1f7 100%);">
         <div class="ai-banner-title"><i class="fa-solid fa-chart-pie"></i> 業務実施率ダッシュボード</div>
         <div class="ai-banner-body">
           タイムライン画面でチェックされた業務の実施率を集計します。<br>
@@ -3195,7 +3330,7 @@ tr[data-staff-idx].is-editing-row .name-col .staff-n::after{
             <div class="phone-header">ヘルプ募集</div>
             <div class="phone-body">
               <div style="background:var(--blue-ll);border:1px solid var(--blue-l);padding:8px 10px;border-radius:var(--r);margin-bottom:10px;">
-                <div style="font-size:11px;color:var(--blue);font-weight:600;">📢 自店舗の募集</div>
+                <div style="font-size:11px;color:var(--blue);font-weight:600;">自店舗の募集</div>
                 <div style="font-size:14px;font-weight:500;margin-top:4px;">6/7(日) 18:00 - 23:00</div>
                 <div style="font-size:12px;color:var(--text2);margin-top:4px;">ホール ／ 2名募集 ／ 時給¥1,800</div>
                 <div style="font-size:12px;color:var(--text2);margin-top:4px;">理由: 社員1名欠勤</div>
@@ -3291,7 +3426,7 @@ tr[data-staff-idx].is-editing-row .name-col .staff-n::after{
     <div class="guide-step-body">
       <div class="guide-step-title">STEP 1 — LINEから起動</div>
       <div class="guide-step-desc">LINEに届いたリンクをタップすると、ブラウザでShiftOSの希望提出画面が開きます。アプリのインストールは不要です。</div>
-      <div class="guide-step-tip"><b>💡 ヒント:</b> 店舗ごとに専用URLが発行されます。</div>
+      <div class="guide-step-tip"><b>ヒント:</b> 店舗ごとに専用URLが発行されます。</div>
     </div>
     <div class="guide-mock">
     <div class="guide-mock-bar">LINE</div>
@@ -3327,13 +3462,13 @@ tr[data-staff-idx].is-editing-row .name-col .staff-n::after{
     <div class="guide-step-body">
       <div class="guide-step-title">STEP 3 — ヘルプ応募(通知から)</div>
       <div class="guide-step-desc">他のスタッフが休んだ時など、ヘルプ募集が出るとLINEで通知が届きます。タップして応募画面で確認できます。</div>
-      <div class="guide-step-tip"><b>💡 ヒント:</b> 重複チェック・週40h上限は自動でチェック済みです。</div>
+      <div class="guide-step-tip"><b>ヒント:</b> 重複チェック・週40h上限は自動でチェック済みです。</div>
     </div>
     <div class="guide-mock">
     <div class="guide-mock-bar">ヘルプ募集</div>
     <div class="guide-mock-body">
           <div style="background:var(--blue-ll);padding:8px;border-radius:6px;border:1px solid var(--blue-l);">
-            <div style="font-size:10px;color:var(--blue);font-weight:600;">📢 募集中</div>
+            <div style="font-size:10px;color:var(--blue);font-weight:600;">募集中</div>
             <div style="font-size:12px;font-weight:500;margin-top:4px;">6/7 18:00-23:00</div>
             <div style="font-size:10px;color:var(--text2);margin-top:3px;">ホール / 時給¥1,800</div>
           </div>
@@ -3414,7 +3549,7 @@ tr[data-staff-idx].is-editing-row .name-col .staff-n::after{
     </div>
 
     <div style="background:var(--blue-ll);border-left:3px solid var(--blue);padding:10px 12px;border-radius:var(--r);font-size:12px;color:var(--text);line-height:1.7;">
-      <b style="color:var(--blue);">💡 Tips:</b><br>
+      <b style="color:var(--blue);">Tips:</b><br>
       • ダウンロードしたHTMLはブラウザでそのまま開けます<br>
       • 関係者と共有する場合、Driveで「共有 → リンクを取得」<br>
       • 本実装時はGoogle Drive APIを使ってボタン1つで自動保存される予定です(OAuth連携)
@@ -3768,7 +3903,7 @@ const CAT_COLORS={運営:'tag-blue',管理:'tag-purple',作業:'tag-green',仕�
 const CAT_ICON_BG={運営:'var(--blue-ll)',管理:'var(--purple-ll)',作業:'var(--green-ll)',仕込み:'var(--amber-ll)',調理:'var(--red-ll)'};
 const CAT_ICON_CLR={運営:'var(--blue)',管理:'var(--purple)',作業:'var(--green)',仕込み:'var(--amber)',調理:'var(--red)'};
 
-const COLOR_MAP={green:'#4ac26b',blue:'#54aeff',cyan:'#54aeff',pink:'#ff80b0',amber:'#d4a72c',purple:'#c297ff'};
+const COLOR_MAP={green:'#6aa585',blue:'#7d97c0',cyan:'#7d97c0',pink:'#cf93ad',amber:'#c9a15a',purple:'#a99cc8'};
 
 const staffData=[
   {id:'A',name:'アウン ニェイン チャン',type:'社員',days:19,hours:162.5,color:'av-purple',skills:{接客:5,レジ:4,調理:3,開閉店:4,責任者:3},point:620,helpCount:3,tenureMonths:36},
@@ -4209,11 +4344,11 @@ function showGenResultModal(r,dow){
     </div>`;
   }
 
-  const stepLogHTML = stepBlock(1,'社員シフト固定','先月パターンを採用',r.stepLog.step1,'#0969da')+
-    stepBlock(2,'パートナー定期勤務固定','毎週同曜日のパターンを採用',r.stepLog.step2,'#8250df')+
-    stepBlock(3,'残りスタッフを充足率順に配置','充足率が低い人=希望が通っていない人を優先',r.stepLog.step3,'#1a7f37')+
-    stepBlock(4,'過剰時間帯の削減候補','最低人数+1超 → 充足率高い人から削減',r.stepLog.step4,'#9a6700')+
-    stepBlock(5,'不足時間帯の検出 (ヘルプ募集テンプレ自動生成)','不足箇所をヘルプ募集に流せる',r.stepLog.step5,'#cf222e');
+  const stepLogHTML = stepBlock(1,'社員シフト固定','先月パターンを採用',r.stepLog.step1,'#2c4f80')+
+    stepBlock(2,'パートナー定期勤務固定','毎週同曜日のパターンを採用',r.stepLog.step2,'#62528f')+
+    stepBlock(3,'残りスタッフを充足率順に配置','充足率が低い人=希望が通っていない人を優先',r.stepLog.step3,'#2f7a52')+
+    stepBlock(4,'過剰時間帯の削減候補','最低人数+1超 → 充足率高い人から削減',r.stepLog.step4,'#94681a')+
+    stepBlock(5,'不足時間帯の検出 (ヘルプ募集テンプレ自動生成)','不足箇所をヘルプ募集に流せる',r.stepLog.step5,'#b43b30');
 
   // GCal連携情報
   const gcalConflictCount = r.placed.filter(p=>p.gcalConflict).length;
@@ -4229,7 +4364,7 @@ function showGenResultModal(r,dow){
     </div>
 
     <!-- Googleカレンダー連携情報 -->
-    <div style="background:linear-gradient(135deg,#fff8c5 0%,#ddf4ff 100%);border:1px solid var(--blue-l);padding:8px 12px;border-radius:var(--r);margin-bottom:12px;font-size:12px;">
+    <div style="background:linear-gradient(135deg,#faf4e6 0%,#edf1f7 100%);border:1px solid var(--blue-l);padding:8px 12px;border-radius:var(--r);margin-bottom:12px;font-size:12px;">
       <i class="fa-brands fa-google" style="color:var(--blue);"></i> <b>Googleカレンダー連携:</b>
       研修カレンダーの予定 ${gcalEventsCount}件を取り込み済 ／
       ${gcalConflictCount>0
@@ -5779,14 +5914,14 @@ window.addEventListener('DOMContentLoaded',function(){
 function mkChart(id,type,labels,datasets,opts){
   var ctx=document.getElementById(id);if(!ctx)return;
   var o=opts||{};
-  var sc=o.scales||{x:{grid:{color:'rgba(0,0,0,.06)'},ticks:{color:'#59636e',font:{size:12}}},y:{grid:{color:'rgba(0,0,0,.06)'},ticks:{color:'#59636e',font:{size:12}}}};
+  var sc=o.scales||{x:{grid:{color:'rgba(0,0,0,.06)'},ticks:{color:'#5c626b',font:{size:12}}},y:{grid:{color:'rgba(0,0,0,.06)'},ticks:{color:'#5c626b',font:{size:12}}}};
   return new Chart(ctx,{type:type,data:{labels:labels,datasets:datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:sc}});
 }
 function initCharts(){
-  mkChart('chart-weekday','bar',['月','火','水','木','金','土','日'],[{label:'客数',data:[483,483,483,483,541,541,483],backgroundColor:'#54aeff'},{label:'稼働',data:[8.2,8.2,8.2,8.2,8.5,8.5,8.2],type:'line',borderColor:'#9a6700',backgroundColor:'transparent',pointBackgroundColor:'#9a6700',tension:0.3}]);
-  mkChart('chart-hourly','bar',HOURS,[{label:'客数',data:CLIENTS,backgroundColor:'#54aeff'},{label:'スタッフ数',data:STAFF_N,backgroundColor:'rgba(74,194,107,.6)'},{label:'稼働',type:'line',data:KADO,borderColor:'#9a6700',backgroundColor:'transparent',pointBackgroundColor:KADO.map(function(k){return k>=15?'#cf222e':k>=10?'#9a6700':'#59636e';}),tension:0.3}]);
-  mkChart('chart-shift-day','bar',HOURS,[{label:'客数',data:CLIENTS,backgroundColor:'#54aeff'},{label:'スタッフ数',data:STAFF_N,backgroundColor:'rgba(74,194,107,.5)'}]);
-  mkChart('chart-tl-kado','line',HOURS,[{label:'稼働',data:KADO,borderColor:'#0969da',backgroundColor:'rgba(9,105,218,.08)',fill:true,tension:0.3,pointBackgroundColor:KADO.map(function(k){return k>=15?'#cf222e':k>=10?'#9a6700':'#0969da';}),pointRadius:4}]);
+  mkChart('chart-weekday','bar',['月','火','水','木','金','土','日'],[{label:'客数',data:[483,483,483,483,541,541,483],backgroundColor:'#7d97c0'},{label:'稼働',data:[8.2,8.2,8.2,8.2,8.5,8.5,8.2],type:'line',borderColor:'#94681a',backgroundColor:'transparent',pointBackgroundColor:'#94681a',tension:0.3}]);
+  mkChart('chart-hourly','bar',HOURS,[{label:'客数',data:CLIENTS,backgroundColor:'#7d97c0'},{label:'スタッフ数',data:STAFF_N,backgroundColor:'rgba(106,165,133,.6)'},{label:'稼働',type:'line',data:KADO,borderColor:'#94681a',backgroundColor:'transparent',pointBackgroundColor:KADO.map(function(k){return k>=15?'#b43b30':k>=10?'#94681a':'#5c626b';}),tension:0.3}]);
+  mkChart('chart-shift-day','bar',HOURS,[{label:'客数',data:CLIENTS,backgroundColor:'#7d97c0'},{label:'スタッフ数',data:STAFF_N,backgroundColor:'rgba(106,165,133,.5)'}]);
+  mkChart('chart-tl-kado','line',HOURS,[{label:'稼働',data:KADO,borderColor:'#2c4f80',backgroundColor:'rgba(44,79,128,.08)',fill:true,tension:0.3,pointBackgroundColor:KADO.map(function(k){return k>=15?'#b43b30':k>=10?'#94681a':'#2c4f80';}),pointRadius:4}]);
 }
 
 // ===== SHIFT DAYS =====
@@ -5827,7 +5962,7 @@ function renderShiftDays(){
     const editedCount = d.shifts ? d.shifts.filter(s=>s._dirty).length : 0;
     return `<div class="msd-day-row ${isActive?'active':''}" onclick="selectMonthDay(${i})">
       <div style="flex:1;"><div style="font-size:14px;font-weight:500;">${d.date}</div><div style="font-size:12px;color:var(--text2);">客数 ${d.clients} / スタッフ ${d.shifts?d.shifts.length:0}名</div></div>
-      <span style="font-family:var(--mono);font-size:13px;color:${d.kado>=9?'#1a7f37':'#9a6700'};">${d.kado}</span>
+      <span style="font-family:var(--mono);font-size:13px;color:${d.kado>=9?'#2f7a52':'#94681a'};">${d.kado}</span>
       ${editedCount>0?'<span class="tag tag-purple" style="font-size:11px;">編集'+editedCount+'</span>':''}
       ${d.alert?'<span class="tag tag-red" style="font-size:11px;">要確認</span>':'<span class="tag tag-green" style="font-size:11px;">OK</span>'}
     </div>`;
@@ -6107,7 +6242,7 @@ function saveToDrive(){
     </div>
 
     <div style="background:var(--blue-ll);border-left:3px solid var(--blue);padding:10px 12px;border-radius:var(--r);font-size:12px;color:var(--text);line-height:1.7;">
-      <b style="color:var(--blue);">💡 Tips:</b><br>
+      <b style="color:var(--blue);">Tips:</b><br>
       • ダウンロードしたHTMLはブラウザでそのまま開けます<br>
       • 関係者と共有する場合、Driveで「共有 → リンクを取得」<br>
       • 本実装時はGoogle Drive APIを使ってボタン1つで自動保存される予定です(OAuth連携)
@@ -6450,7 +6585,7 @@ const GUIDE_I18N = {
     'sec.budget.title':'予算管理 — AIが日別予算を提案',
     'sec.budget.lead':'スプレッドシートの実績データをもとに、AIが直近3ヶ月平均・前年同月比較で日別予算を提案します。',
     // 共通
-    'common.tip':'💡 ヒント',
+    'common.tip':'ヒント',
     'common.warn':'⚠ 注意',
     // スタッフモバイル
     'sm.s1.t':'STEP 1 — LINEから起動',
@@ -6555,7 +6690,7 @@ const GUIDE_I18N = {
     'sec.help.lead':'When AI detects shortages, help requests are auto-created. First published to your store, then auto-expanded to other stores after 36 hours.',
     'sec.budget.title':'Budget Management — AI Proposes Daily Budgets',
     'sec.budget.lead':'AI analyzes spreadsheet data — 3-month averages, prior month trends, and YoY comparisons — to propose daily budgets.',
-    'common.tip':'💡 Tip',
+    'common.tip':'Tip',
     'common.warn':'⚠ Note',
     'sm.s1.t':'STEP 1 — Launch from LINE',
     'sm.s1.d':'Tap the link in LINE to open the availability submission screen in your browser. No app installation needed.',
@@ -6653,7 +6788,7 @@ const GUIDE_I18N = {
     'sec.help.lead':'Khi AI phát hiện thiếu hụt, tự động tạo yêu cầu trợ giúp. Đăng trong cửa hàng trước, sau 36 giờ mở rộng sang cửa hàng khác.',
     'sec.budget.title':'Quản lý Ngân Sách — AI đề xuất ngân sách hàng ngày',
     'sec.budget.lead':'AI phân tích dữ liệu spreadsheet — trung bình 3 tháng, xu hướng tháng trước, so sánh năm — để đề xuất ngân sách hàng ngày.',
-    'common.tip':'💡 Mẹo',
+    'common.tip':'Mẹo',
     'common.warn':'⚠ Lưu ý',
     'sm.s1.t':'BƯỚC 1 — Khởi động từ LINE',
     'sm.s1.d':'Nhấp vào liên kết LINE để mở màn hình gửi nguyện vọng trong trình duyệt. Không cần cài app.',
@@ -6751,7 +6886,7 @@ const GUIDE_I18N = {
     'sec.help.lead':'AI က ပြတ်လပ်မှု ရှာတွေ့လျှင် အကူအညီတောင်းဆိုမှု အလိုအလျောက် ဖန်တီး။ ဆိုင်တွင်း ဦးစွာ ထုတ်ပြန်၊ ၃၆ နာရီပြီးနောက် အခြားဆိုင်များသို့ ချဲ့ထွင်။',
     'sec.budget.title':'ဘတ်ဂျက်စီမံခြင်း — AI က နေ့စဉ်ဘတ်ဂျက် အကြံပြု',
     'sec.budget.lead':'AI က spreadsheet ဒေတာ - ၃-လပျမ်းမျှ၊ ပြီးခဲ့သည့်လ ပုံစံ၊ နှစ်ပတ်လည် နှိုင်းယှဉ်မှု - မှ နေ့စဉ်ဘတ်ဂျက် အကြံပြု။',
-    'common.tip':'💡 အကြံပြုချက်',
+    'common.tip':'အကြံပြုချက်',
     'common.warn':'⚠ သတိ',
     'sm.s1.t':'အဆင့် ၁ — LINE မှ စတင်',
     'sm.s1.d':'LINE တွင်ရရှိသော link ကို တို့ပါ။ App ထည့်ရန် မလို။',
@@ -6918,7 +7053,7 @@ const GUIDE_RENDERERS = {
       stepHTML(3,'sm.s3.t','sm.s3.d',
         mockPhone(currentLang==='ja'?'ヘルプ募集':currentLang==='en'?'Help Request':currentLang==='vi'?'Trợ giúp':'အကူအညီ',`
           <div style="background:var(--blue-ll);padding:8px;border-radius:6px;border:1px solid var(--blue-l);">
-            <div style="font-size:10px;color:var(--blue);font-weight:600;">📢 ${currentLang==='ja'?'募集中':currentLang==='en'?'Open':currentLang==='vi'?'Mở':'ဖွင့်'}</div>
+            <div style="font-size:10px;color:var(--blue);font-weight:600;">${currentLang==='ja'?'募集中':currentLang==='en'?'Open':currentLang==='vi'?'Mở':'ဖွင့်'}</div>
             <div style="font-size:12px;font-weight:500;margin-top:4px;">6/7 18:00-23:00</div>
             <div style="font-size:10px;color:var(--text2);margin-top:3px;">${currentLang==='ja'?'ホール / 時給¥1,800':currentLang==='en'?'Hall / ¥1,800/h':currentLang==='vi'?'Sảnh / ¥1,800/h':'Hall / ¥1,800'}</div>
           </div>
@@ -6941,8 +7076,8 @@ const GUIDE_RENDERERS = {
     return sectionHeader('sec.aiGen.title','sec.aiGen.lead')+
       stepHTML(1,'ag.s1.t','ag.s1.d',
         mockDesktop(`
-          <div style="background:linear-gradient(135deg,#ddf4ff,#fbefff);padding:10px;border-radius:6px;border:1px solid var(--blue-l);">
-            <div style="font-size:12px;font-weight:600;color:var(--blue);">⚡ AI ${currentLang==='ja'?'提案':currentLang==='en'?'Suggestion':currentLang==='vi'?'Đề xuất':'အကြံ'}</div>
+          <div style="background:linear-gradient(135deg,#edf1f7,#f3f0f8);padding:10px;border-radius:6px;border:1px solid var(--blue-l);">
+            <div style="font-size:12px;font-weight:600;color:var(--blue);">AI ${currentLang==='ja'?'提案':currentLang==='en'?'Suggestion':currentLang==='vi'?'Đề xuất':'အကြံ'}</div>
             <div style="font-size:10px;color:var(--text2);margin-top:4px;">${currentLang==='ja'?'6月1日〜30日 月間シフト生成可能':currentLang==='en'?'Generate June 1-30':currentLang==='vi'?'Tạo 1-30 thg 6':'၆ လ ၁-၃၀'}</div>
             <button class="guide-mock-btn" style="margin-top:8px;font-size:10px;">▶ ${currentLang==='ja'?'月間シフトを一括生成':currentLang==='en'?'Generate Monthly':currentLang==='vi'?'Tạo tháng':'တလ ဖန်တီး'}</button>
           </div>
@@ -6983,7 +7118,7 @@ const GUIDE_RENDERERS = {
   'gcal':()=>{
     return sectionHeader('sec.gcal.title','sec.gcal.lead')+
       stepHTML(1,'gc.s1.t','gc.s1.d',mockDesktop(`
-        <div style="background:linear-gradient(135deg,#fff8c5,#ddf4ff);padding:10px;border-radius:6px;border:1px solid var(--blue-l);">
+        <div style="background:linear-gradient(135deg,#faf4e6,#edf1f7);padding:10px;border-radius:6px;border:1px solid var(--blue-l);">
           <div style="font-size:11px;font-weight:600;color:var(--blue);"><i class="fa-brands fa-google"></i> Google Calendar</div>
           <div style="font-size:10px;color:var(--text2);margin-top:4px;">6/3 14:00-17:00 MG会</div>
           <div style="font-size:10px;color:var(--text2);margin-top:2px;">6/5 10:00-12:00 新メニュー研修</div>
@@ -7002,7 +7137,7 @@ const GUIDE_RENDERERS = {
         </div>
       `),null,'gc.s3.warn')+
       stepHTML(4,'gc.s4.t','gc.s4.d',mockDesktop(`
-        <div style="background:linear-gradient(135deg,#fff8c5,#ddf4ff);padding:8px;border-radius:6px;font-size:10px;">
+        <div style="background:linear-gradient(135deg,#faf4e6,#edf1f7);padding:8px;border-radius:6px;font-size:10px;">
           <div style="color:var(--green);font-weight:600;"><i class="fa-solid fa-check"></i> ${currentLang==='ja'?'衝突0件':currentLang==='en'?'No conflict':currentLang==='vi'?'Không xung đột':'တိုက်ဆိုင်မှု မရှိ'}</div>
           <div style="color:var(--text2);margin-top:3px;">${currentLang==='ja'?'田中: 14-17を回避 → 9-13に短縮配置':currentLang==='en'?'Tanaka: 14-17 avoided → 9-13':currentLang==='vi'?'Tanaka: tránh 14-17 → 9-13':'Tanaka: 14-17 ဖယ် → 9-13'}</div>
         </div>
@@ -7158,7 +7293,7 @@ function showStaff(id){
   var s=staffData.find(function(x){return x.id===id;});if(!s)return;
   var skillMax=5;
   var reqLevels={接客:3,レジ:2,調理:2,開閉店:1,責任者:1};
-  var skillColors={接客:'#0969da',レジ:'#8250df',調理:'#1a7f37',開閉店:'#9a6700',責任者:'#cf222e'};
+  var skillColors={接客:'#2c4f80',レジ:'#62528f',調理:'#2f7a52',開閉店:'#94681a',責任者:'#b43b30'};
   var weekH=Math.min(s.hours/4,40);
   var weekLeft=Math.max(40-weekH,0);
   var pct=Math.round(weekH/40*100);
@@ -7184,7 +7319,7 @@ function showStaff(id){
   html+='<div style="background:var(--bg3);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;">';
   html+='<div style="font-size:11px;color:var(--text3);margin-bottom:8px;">| 赤線 = 募集要件レベル</div>';
   Object.entries(s.skills).forEach(function(e){
-    var k=e[0];var v=e[1];var req=reqLevels[k]||1;var ok=v>=req;var col=skillColors[k]||'#0969da';
+    var k=e[0];var v=e[1];var req=reqLevels[k]||1;var ok=v>=req;var col=skillColors[k]||'#2c4f80';
     html+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;">';
     html+='<span style="font-size:13px;color:var(--text2);width:54px;flex-shrink:0;">'+k+'</span>';
     html+='<div style="flex:1;height:7px;background:var(--bg4);border-radius:4px;position:relative;">';
@@ -7206,7 +7341,7 @@ function showStaff(id){
   html+='<div style="height:6px;background:var(--bg4);border-radius:3px;overflow:hidden;"><div style="width:'+ptPct+'%;height:100%;background:var(--amber);border-radius:3px;"></div></div>';
   html+='</div></div>';
   html+='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">';
-  [['ヘルプ','#1a7f37',s.helpCount*20],['シフト','#0969da',s.days*5],['スキル','#8250df',30],['充足率','#9a6700',25]].forEach(function(p){
+  [['ヘルプ','#2f7a52',s.helpCount*20],['シフト','#2c4f80',s.days*5],['スキル','#62528f',30],['充足率','#94681a',25]].forEach(function(p){
     html+='<div style="background:var(--bg2);border-radius:6px;padding:7px;text-align:center;">';
     html+='<div style="font-size:15px;font-weight:700;font-family:var(--mono);color:'+p[1]+';">+'+p[2]+'</div>';
     html+='<div style="font-size:11px;color:var(--text3);margin-top:1px;">'+p[0]+'</div>';
@@ -7228,8 +7363,8 @@ function showStaff(id){
   // 勤怠・時間
   html+='<div style="font-size:12px;font-weight:500;color:var(--text2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;">勤怠・時間</div>';
   html+='<div class="ring-row">';
-  html+='<svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="none" stroke="#e1e7ed" stroke-width="6"/><circle cx="30" cy="30" r="24" fill="none" stroke="#1a7f37" stroke-width="6" stroke-dasharray="'+(2*Math.PI*24*pct/100)+' '+(2*Math.PI*24*(1-pct/100))+'" stroke-dashoffset="'+(2*Math.PI*24*.25)+'" stroke-linecap="round"/><text x="30" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#1a7f37">'+weekH.toFixed(0)+'h</text></svg>';
-  html+='<div><div style="font-size:20px;font-weight:700;font-family:var(--mono);color:#3fb950;">あと '+weekLeft.toFixed(1)+'h</div>';
+  html+='<svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="none" stroke="#e5e3dc" stroke-width="6"/><circle cx="30" cy="30" r="24" fill="none" stroke="#2f7a52" stroke-width="6" stroke-dasharray="'+(2*Math.PI*24*pct/100)+' '+(2*Math.PI*24*(1-pct/100))+'" stroke-dashoffset="'+(2*Math.PI*24*.25)+'" stroke-linecap="round"/><text x="30" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#2f7a52">'+weekH.toFixed(0)+'h</text></svg>';
+  html+='<div><div style="font-size:20px;font-weight:700;font-family:var(--mono);color:#6aa585;">あと '+weekLeft.toFixed(1)+'h</div>';
   html+='<div style="font-size:12px;color:var(--text2);margin-top:2px;">今週残り（上限 40h）</div></div>';
   html+='</div>';
 
